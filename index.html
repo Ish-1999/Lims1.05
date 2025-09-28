@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1020"/>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <title>LIMS Offline</title>
+  <link rel="stylesheet" href="util.css">
+  <style>
+    /* Tab panels */
+    .panel{display:none}
+    .panel.active{display:block}
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="tabs container">
+    <strong style="margin-right:auto">🔬 LIMS Offline</strong>
+    <button class="tab" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="bitacora">Bitácora</button>
+    <button class="tab" data-tab="inventario">Inventario</button>
+    <button class="tab" data-tab="usuarios">Perfiles</button>
+    <button class="tab" data-tab="ajustes">Ajustes</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Dashboard -->
+  <section id="panel-dashboard" class="panel active">
+    <div class="grid cols-4">
+      <div class="card"><h3>Total entradas</h3><div id="kpi-entradas" class="text-2xl">0</div></div>
+      <div class="card"><h3>Total reactivos</h3><div id="kpi-reactivos" class="text-2xl">0</div></div>
+      <div class="card"><h3>Por caducar &lt;30d</h3><div id="kpi-caducar" class="text-2xl">0</div></div>
+      <div class="card"><h3>Firmas hoy</h3><div id="kpi-firmas" class="text-2xl">0</div></div>
+    </div>
+
+    <div class="card mt-4">
+      <div class="row gap-3">
+        <div class="col">
+          <label>Buscar</label>
+          <input id="dash-q" placeholder="Texto..." />
+        </div>
+        <div class="col">
+          <label>Mes</label>
+          <select id="dash-mes"><option value="">Todos</option></select>
+        </div>
+        <div class="col">
+          <label>Estado</label>
+          <select id="dash-estado">
+            <option value="">Todos</option>
+            <option>Borrador</option><option>Firmado</option><option>Aprobado</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Rango de fechas</label>
+          <div class="row">
+            <input type="date" id="dash-desde">
+            <input type="date" id="dash-hasta">
+          </div>
+        </div>
+        
+      </div>
+      <hr/>
+      <table class="table">
+        <thead><tr><th>Fecha</th><th>N°</th><th>Título</th><th>Analista</th><th>Estado</th><th></th></tr></thead>
+        <tbody id="dash-list"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Bitácora -->
+  <section id="panel-bitacora" class="panel">
+    <div class="flex right gap-2 mb-3">
+      <button id="btn-new-entry" class="btn primary">Nueva entrada</button>
+    </div>
+    <div id="entry-form" class="card hide"></div>
+    <div class="card">
+      <table class="table">
+        <thead><tr><th>Fecha</th><th>Mes</th><th>N°</th><th>Título</th><th>Estado</th><th>Propietario</th><th></th></tr></thead>
+        <tbody id="entry-list"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Inventario -->
+  <section id="panel-inventario" class="panel">
+    <div class="card">
+      <div class="row gap-3">
+        <div class="col"><label>Buscar</label><input id="inv-q" placeholder="nombre/lote"/></div>
+        <div class="col"><label>Ordenar por</label>
+          <select id="inv-sort">
+            <option value="nombre">Nombre</option>
+            <option value="caducidad">Caducidad</option>
+            <option value="cantidad">Cantidad</option>
+          </select>
+        </div>
+        <div class="col"><label class="hide admin-only"><input id="inv-show-form" type="checkbox"> Mostrar formulario</label></div>
+      </div>
+      <div id="inv-form" class="grid cols-3 mt-3 hide"></div>
+      <hr/>
+      <table class="table">
+        <thead><tr><th>Nombre</th><th>Cant.</th><th>Unidad</th><th>Lote</th><th>Caducidad</th><th>Ubicación</th><th>Etiqueta</th><th></th></tr></thead>
+        <tbody id="inv-list"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Usuarios -->
+  <section id="panel-usuarios" class="panel">
+    <div class="card">
+      <div id="user-form" class="grid cols-3"></div>
+      <hr/>
+      <table class="table"><thead><tr><th>Nombre</th><th>Email</th><th>Rol</th><th></th></tr></thead><tbody id="user-list"></tbody></table>
+    </div>
+  </section>
+
+  <!-- Ajustes -->
+  <section id="panel-ajustes" class="panel">
+    <div class="card grid cols-2">
+      <div>
+        <h3>Exportar/Importar</h3>
+        <div class="row gap-2">
+          <button class="btn" id="btn-export-json">Exportar JSON</button>
+          <input type="file" id="file-import-json" accept="application/json" class="hide">
+          <button class="btn" id="btn-import-json">Importar JSON</button>
+        </div>
+        <div class="row gap-2 mt-3">
+          <button class="btn" id="btn-export-entries-csv">CSV Entradas</button>
+          <button class="btn" id="btn-export-inv-csv">CSV Inventario</button>
+        </div>
+        <div class="row gap-2 mt-3">
+          <button class="btn" id="btn-export-entries-xlsx">XLSX Entradas</button>
+          <button class="btn" id="btn-export-inv-xlsx">XLSX Inventario</button>
+        </div>
+      </div>
+      <div>
+        <h3>Administración</h3>
+        <div class="row gap-2">
+          <button class="btn danger admin-only" id="btn-wipe">Wipe total</button>
+          <button class="btn admin-only" id="btn-seed">Cargar datos demo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<div id="toast" class="toast hide"></div>
+
+<script type="module" src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "nombre": "Admin",
+      "email": "admin@example.com",
+      "rol": "Admin",
+      "pinHash": "",
+      "salt": "seed"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "inv-001",
+      "nombre": "Ácido acético",
+      "unidad": "mL",
+      "cantidad": 500,
+      "lote": "A-2309",
+      "caducidad": "2026-09-28",
+      "proveedor": "Sigma",
+      "ubicacion": "A2",
+      "min": 100,
+      "notas": ""
+    },
+    {
+      "id": "inv-002",
+      "nombre": "NaOH 1M",
+      "unidad": "mL",
+      "cantidad": 300,
+      "lote": "N-2401",
+      "caducidad": "2025-10-28",
+      "proveedor": "Merck",
+      "ubicacion": "B1",
+      "min": 200,
+      "notas": ""
+    }
+  ],
+  "entries": [
+    {
+      "id": "entry-demo-1",
+      "fecha": "2025-09-28",
+      "mes": "September",
+      "numeroPractica": 1,
+      "estado": "Borrador",
+      "titulo": "Determinación de pH",
+      "analista": "Ana",
+      "metodo": "SOP-01",
+      "muestraId": "M-001",
+      "temp": "25",
+      "humedad": "45",
+      "equipo": "pHmetro",
+      "controles": {
+        "positivo": "",
+        "negativo": "",
+        "blanco": ""
+      },
+      "observaciones": "",
+      "resultados": [
+        {
+          "param": "pH",
+          "unidad": "",
+          "valor": "7.02",
+          "limite": "6.8–7.2"
+        }
+      ],
+      "materiales": [
+        {
+          "id": "inv-001",
+          "nombre": "Ácido acético",
+          "unidad": "mL",
+          "cantidad": 5
+        }
+      ],
+      "imagenes": [],
+      "signatures": {},
+      "ownerId": "u-ana",
+      "ownerName": "Ana",
+      "audit": []
+    }
+  ]
+}
